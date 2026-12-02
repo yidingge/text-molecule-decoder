@@ -1,0 +1,30 @@
+model:
+  name: molqwen
+  molecule:
+    tiny: false
+    max_position_embeddings: 512
+    num_physchem_properties: 200
+    named_descriptor_set: all
+    is_same_smiles: 0
+    vocab_size: 100
+    masked_lm: 1
+    path_to_ckpt: /data/zhangyiding/text-molecule/MolBERT/epoch=39-step=246920.ckpt
+  llm_encoder:
+    max_length: 512
+    model_name_or_path: /data/zhangyiding/text-molecule/LLM/QwQ-32B # MOD: 修改路径，适配我本地的配置
+    use_float16: False
+  llm_decoder:
+    max_length: 512
+    model_name_or_path: /data/zhangyiding/text-molecule/LLM/Qwen2.5-3B-Instruct # MOD: 修改路径，适配我本地的配置
+  fusion:
+    hidden: 768
+    num_layers: 4
+    num_heads: 8
+    diffusion_mode: mol
+  text_generation:
+    num_beams: 2
+    max_length: 512
+    min_length: 1
+    repetition_penalty: 1.5
+    length_penalty: 1
+    temperature: 0
